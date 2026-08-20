@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>MIS CANALES</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        body, html {
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            width: 100vw;
+            background-color: #000;
+            font-family: 'Outfit', sans-serif;
+            overflow: hidden;
+            position: fixed;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .stars {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+        }
+
+        .star {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            opacity: 0.5;
+            animation: twinkle var(--duration) infinite ease-in-out;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.2; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.2); }
+        }
+
+        .container {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            width: 90%;
+            max-width: 500px;
+        }
+
+        /* Subtítulo superior (YEISON MUÑOZ) */
+        h2 {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 12px;
+            margin-top: -20px;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: #ffd700;
+            text-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+        }
+
+        /* Título principal RGB en una sola línea */
+        h1 {
+            font-size: 42px;
+            font-weight: 700;
+            margin-bottom: 40px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            white-space: nowrap;
+            background: linear-gradient(90deg, #ff0000, #ff7f00, #ffff00, #00ff00, #0000ff, #4b0082, #9400d3);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-size: 200% auto;
+            animation: shine 3s linear infinite;
+        }
+
+        @keyframes shine {
+            to { background-position: 200% center; }
+        }
+
+        .links-container {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .social-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+            padding: 22px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 22px;
+            transition: transform 0.4s, box-shadow 0.4s;
+            background: rgba(0, 0, 0, 0.6);
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        /* Bordes finos personalizados para cada botón */
+        .btn-youtube {
+            border: 2px solid #ffff00;
+        }
+
+        .btn-tiktok {
+            border: 2px solid #00f2fe;
+        }
+
+        .btn-kick {
+            border: 2px solid #53fc18;
+        }
+
+        .social-btn:hover {
+            transform: scale(1.02);
+            box-shadow: 0 0 20px rgba(255, 255, 255, 0.2);
+        }
+
+        /* Texto de los botones con animación RGB fluida */
+        .btn-text-rgb {
+            background-image: linear-gradient(90deg, #ff0000, #ff7f00, #ffff00, #00ff00, #00ffff, #0000ff, #ff00ff, #ff0000);
+            background-size: 300% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: rgbTextAnimation 4s linear infinite;
+        }
+
+        @keyframes rgbTextAnimation {
+            0% { background-position: 0% center; }
+            100% { background-position: 300% center; }
+        }
+
+        .loading-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 0%;
+            height: 100%;
+            background: linear-gradient(90deg, rgba(255, 0, 85, 0.6), rgba(138, 43, 226, 0.6), rgba(0, 242, 254, 0.6));
+            background-size: 200% 200%;
+            animation: rgbFlow 2s ease infinite;
+            z-index: -1;
+            transition: width 0.03s linear;
+            box-shadow: 0 0 25px rgba(0, 255, 255, 0.4);
+        }
+
+        @keyframes rgbFlow {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .social-btn.loading {
+            box-shadow: 0 0 30px rgba(0, 255, 255, 0.6);
+        }
+
+        .social-btn .btn-content {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            transition: opacity 0.2s;
+        }
+
+        .social-btn .loading-text {
+            position: absolute;
+            opacity: 0;
+            font-weight: 700;
+            font-size: 20px;
+            color: #fff;
+            text-shadow: 0 0 10px rgba(0, 255, 255, 0.8);
+            transition: opacity 0.2s;
+        }
+
+        .social-btn.loading .btn-content {
+            opacity: 0;
+        }
+
+        .social-btn.loading .loading-text {
+            opacity: 1;
+        }
+
+        /* Iconos */
+        .fa-youtube { color: #ff0000; }
+        .fa-tiktok { color: #ffffff; }
+        .fa-video { color: #53fc18; }
+    </style>
+</head>
+<body>
+
+    <div class="stars" id="starfield"></div>
+
+    <div class="container">
+        <h2>YEISON MUÑOZ</h2>
+        <h1>MIS CANALES</h1>
+        <div class="links-container">
+            <!-- YouTube -->
+            <button class="social-btn btn-youtube" onclick="goToLink(this, 'https://youtube.com/@yeison_ae?si=7uw84mhVY623JfwE')">
+                <div class="loading-overlay"></div>
+                <div class="btn-content">
+                    <i class="fa-brands fa-youtube"></i> <span class="btn-text-rgb">YOUTUBE</span>
+                </div>
+                <div class="loading-text">Cargando... 0%</div>
+            </button>
+            
+            <!-- TikTok -->
+            <button class="social-btn btn-tiktok" onclick="goToLink(this, 'https://www.tiktok.com/@yeison_ae?_r=1&_t=ZP-992yLqaS7rD')">
+                <div class="loading-overlay"></div>
+                <div class="btn-content">
+                    <i class="fa-brands fa-tiktok"></i> <span class="btn-text-rgb">TIKTOK</span>
+                </div>
+                <div class="loading-text">Cargando... 0%</div>
+            </button>
+
+            <!-- Kick -->
+            <button class="social-btn btn-kick" onclick="goToLink(this, 'https://kick.com/the-yeison-ae')">
+                <div class="loading-overlay"></div>
+                <div class="btn-content">
+                    <i class="fa-solid fa-video"></i> <span class="btn-text-rgb">KICK</span>
+                </div>
+                <div class="loading-text">Cargando... 0%</div>
+            </button>
+        </div>
+    </div>
+
+    <script>
+        const starfield = document.getElementById('starfield');
+        for (let i = 0; i < 100; i++) {
+            const star = document.createElement('div');
+            star.className = 'star';
+            const size = Math.random() * 2 + 1;
+            star.style.width = size + 'px';
+            star.style.height = size + 'px';
+            star.style.top = Math.random() * 100 + '%';
+            star.style.left = Math.random() * 100 + '%';
+            star.style.setProperty('--duration', (Math.random() * 3 + 2) + 's');
+            starfield.appendChild(star);
+        }
+
+        function goToLink(btn, url) {
+            if (btn.classList.contains('loading')) return;
+            
+            btn.classList.add('loading');
+            
+            const overlay = btn.querySelector('.loading-overlay');
+            const loadingText = btn.querySelector('.loading-text');
+            
+            let progress = 0;
+            const duration = 2500; // Duración de la carga (2.5 segundos)
+            const intervalTime = 25;
+            const step = (intervalTime / duration) * 100;
+
+            const timer = setInterval(() => {
+                progress += step;
+                
+                if (progress >= 100) {
+                    progress = 100;
+                    overlay.style.width = '100%';
+                    loadingText.textContent = 'Cargando... 100%';
+                    clearInterval(timer);
+                    
+                    // Salto inmediato al 100%
+                    setTimeout(() => {
+                        window.open(url, '_blank');
+                        btn.classList.remove('loading');
+                        overlay.style.width = '0%';
+                        loadingText.textContent = 'Cargando... 0%';
+                    }, 50);
+                } else {
+                    overlay.style.width = progress + '%';
+                    loadingText.textContent = `Cargando... ${Math.floor(progress)}%`;
+                }
+            }, intervalTime);
+        }
+    </script>
+</body>
+</html>
